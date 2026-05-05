@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyrian Leren</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗣️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-logo" onclick="showHome()">
+      <span class="app-logo-icon">🗣️</span>
+      <span class="app-logo-text">Zyrian</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-icon streak-fire">🔥</span>
+        <span class="stat-value" id="streak-display">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon xp-bolt">⚡</span>
+        <span class="stat-value" id="xp-display">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- HOME SCREEN -->
+    <section id="home-screen">
+      <h1 class="home-title">Leer Zyrian</h1>
+      <p class="home-subtitle">Kies een les om te beginnen</p>
+      <div class="lesson-path" id="lesson-path">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- LESSON SCREEN -->
+    <section id="lesson-screen" class="lesson-screen">
+      <div class="lesson-header">
+        <button class="btn-close" onclick="exitLesson()" title="Terug">✕</button>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="lesson-progress-bar" style="width: 0%"></div>
+        </div>
+        <span class="progress-text" id="lesson-progress-text">0/10</span>
+      </div>
+
+      <div class="exercise-area" id="exercise-area">
+        <!-- Filled by JS per exercise -->
+      </div>
+
+      <div id="action-buttons">
+        <button class="btn-check primary" id="btn-check" onclick="checkAnswer()" disabled>Controleer</button>
+        <button class="btn-check skip" id="btn-skip" onclick="skipQuestion()" style="margin-top:10px">Weet ik niet</button>
+      </div>
+    </section>
+
+    <!-- LESSON COMPLETE SCREEN -->
+    <section id="lesson-complete" class="lesson-complete">
+      <div class="complete-emoji">🎉</div>
+      <h2 class="complete-title">Les Voltooid!</h2>
+      <p class="complete-subtitle" id="complete-lesson-name"></p>
+      <div class="complete-stats">
+        <div class="complete-stat">
+          <span class="complete-stat-value xp-color" id="complete-xp">0</span>
+          <span class="complete-stat-label">XP verdiend</span>
+        </div>
+        <div class="complete-stat">
+          <span class="complete-stat-value accuracy-color" id="complete-accuracy">0%</span>
+          <span class="complete-stat-label">Nauwkeurig</span>
+        </div>
+        <div class="complete-stat">
+          <span class="complete-stat-value time-color" id="complete-score">0</span>
+          <span class="complete-stat-label">Score</span>
+        </div>
+      </div>
+      <button class="btn-back-home" onclick="showHome()">Doorgaan</button>
+    </section>
+
+    <!-- PROFILE SCREEN -->
+    <section id="profile-screen" class="profile-section">
+      <div class="profile-card">
+        <div class="profile-avatar">🗣️</div>
+        <div class="profile-name" id="profile-name">Leerling</div>
+        <div class="profile-level" id="profile-level">Niveau 1</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon">🔥</div>
+          <span class="stat-card-value" id="profile-streak">0</span>
+          <span class="stat-card-label">Dag Streak</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">⚡</div>
+          <span class="stat-card-value" id="profile-xp">0</span>
+          <span class="stat-card-label">Totaal XP</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📚</div>
+          <span class="stat-card-value" id="profile-lessons">0</span>
+          <span class="stat-card-label">Lessen Voltooid</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📖</div>
+          <span class="stat-card-value" id="profile-words">0</span>
+          <span class="stat-card-label">Woorden Geleerd</span>
+        </div>
+      </div>
+      <button class="btn-reset" onclick="resetProgress()">Voortgang Resetten</button>
+    </section>
+
+    <!-- WOORDENBOEK SCREEN -->
+    <section id="woordenboek-screen" class="woordenboek-section">
+      <h2 class="home-title" style="margin-bottom:16px">Woordenboek</h2>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-box" id="search-input" placeholder="Zoek een woord..." oninput="filterWords()">
+      </div>
+      <div class="word-list" id="word-list">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      Leren
+    </div>
+    <div class="nav-item" id="nav-woordenboek" onclick="switchTab('woordenboek')">
+      <span class="nav-icon">📖</span>
+      Woorden
+    </div>
+    <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
+      <span class="nav-icon">👤</span>
+      Profiel
+    </div>
+  </nav>
+
+  <!-- Feedback Bar -->
+  <div class="feedback-bar" id="feedback-bar">
+    <div class="feedback-content">
+      <span class="feedback-icon" id="feedback-icon"></span>
+      <div>
+        <div class="feedback-text" id="feedback-text"></div>
+        <div class="feedback-answer" id="feedback-answer"></div>
+      </div>
+    </div>
+    <button class="btn-continue" id="btn-continue" onclick="nextExercise()">Doorgaan</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- XP Popup -->
+  <div class="xp-popup" id="xp-popup"></div>
+
+  <!-- Confetti container -->
+  <div class="confetti-container" id="confetti-container"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
